@@ -17,15 +17,16 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Extract ZIP Automatically
+      - name: Find and Extract ZIP
         run: |
-          echo "جاري فك ضغط ملف الـ ZIP..."
-          unzip -q *.zip -d my_project
-          ls -la my_project
+          ZIP_FILE=$(find . -maxdepth 1 -name "*.zip" | head -n 1)
+          echo "تم العثور على الملف: $ZIP_FILE"
+          unzip -q "$ZIP_FILE" -d extracted_project
+          ls -la extracted_project
 
       - name: Build APK with Gradle
         run: |
-          cd my_project/*
+          cd extracted_project/*
           if [ -f "gradlew" ]; then
             chmod +x gradlew
             ./gradlew assembleDebug
